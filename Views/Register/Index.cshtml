@@ -1,0 +1,318 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background: radial-gradient(circle at top left, #16204a 0%, #0a0e27 60%, #060814 100%);
+        min-height: 100vh;
+    }
+
+    .navbar-dark-theme {
+        background-color: #0a0e27 !important;
+        border-bottom: 1px solid rgba(96, 218, 255, 0.15);
+    }
+
+        .navbar-dark-theme .navbar-brand {
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .navbar-dark-theme .btn-outline-glow {
+            color: #5fd9ff;
+            border: 1px solid #5fd9ff;
+            background: transparent;
+        }
+
+            .navbar-dark-theme .btn-outline-glow:hover {
+                background: rgba(95, 217, 255, 0.1);
+                color: #ffffff;
+            }
+
+    .glow-card {
+        background: #0e1533;
+        border: 1px solid rgba(95, 217, 255, 0.5);
+        border-radius: 24px;
+        box-shadow: 0 0 25px rgba(95, 217, 255, 0.35), 0 0 60px rgba(95, 217, 255, 0.12);
+        padding: 2.5rem 2.5rem 2rem;
+    }
+
+    .glow-icon-circle {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(95, 217, 255, 0.08);
+        border: 1px solid rgba(95, 217, 255, 0.6);
+        box-shadow: 0 0 20px rgba(95, 217, 255, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.75rem;
+    }
+
+        .glow-icon-circle i {
+            font-size: 2.25rem;
+            color: #cdeeff;
+        }
+
+    .glow-title {
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .glow-field {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(95, 217, 255, 0.35);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.75rem;
+        transition: border-color 0.2s ease;
+    }
+
+        .glow-field:focus-within {
+            border-bottom-color: #5fd9ff;
+        }
+
+        .glow-field i {
+            color: #5fd9ff;
+            font-size: 1.05rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        .glow-field input,
+        .glow-field textarea {
+            background: transparent;
+            border: none;
+            color: #eaf6ff;
+            width: 100%;
+            outline: none;
+            resize: none;
+        }
+
+        .glow-field textarea {
+            padding-top: 0.15rem;
+        }
+
+            .glow-field input::placeholder,
+            .glow-field textarea::placeholder {
+                color: rgba(200, 225, 245, 0.45);
+            }
+
+    .glow-label {
+        color: rgba(210, 232, 250, 0.6);
+        font-size: 0.8rem;
+        margin-bottom: 1.75rem;
+        display: block;
+    }
+
+    .gender-row {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        color: #eaf6ff;
+        margin-bottom: 1.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(95, 217, 255, 0.35);
+    }
+
+        .gender-row i {
+            color: #5fd9ff;
+        }
+
+        .gender-row .form-check-input {
+            background-color: transparent;
+            border-color: #5fd9ff;
+        }
+
+            .gender-row .form-check-input:checked {
+                background-color: #5fd9ff;
+                border-color: #5fd9ff;
+            }
+
+    .btn-glow {
+        background: transparent;
+        border: 1px solid #5fd9ff;
+        color: #eaf6ff;
+        font-weight: 600;
+        letter-spacing: 1px;
+        border-radius: 50px;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 0 15px rgba(95, 217, 255, 0.25);
+        transition: all 0.2s ease;
+    }
+
+        .btn-glow:hover {
+            background: rgba(95, 217, 255, 0.15);
+            box-shadow: 0 0 25px rgba(95, 217, 255, 0.5);
+            color: #ffffff;
+        }
+
+    .glow-footer-text {
+        color: rgba(210, 232, 250, 0.7);
+        font-size: 0.9rem;
+    }
+
+        .glow-footer-text a {
+            color: #5fd9ff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .glow-footer-text a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<nav class="navbar navbar-dark-theme shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+            FERNANDEZDAN_INFASS1
+        </a>
+        <a class="btn btn-outline-glow"
+           asp-controller="Home"
+           asp-action="Index">
+            Home
+        </a>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="glow-card">
+
+                <div class="glow-icon-circle">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <h2 class="text-center glow-title mb-4">Register</h2>
+
+                <form id="registerForm" method="post">
+                    <!-- Name -->
+                    <span class="glow-label">Name</span>
+                    <div class="glow-field">
+                        <i class="bi bi-person"></i>
+                        <input type="text" id="name" placeholder="Enter Full Name" required />
+                    </div>
+
+                    <!-- Email -->
+                    <span class="glow-label">Email</span>
+                    <div class="glow-field">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter Email" required />
+                    </div>
+
+                    <!-- Gender -->
+                    <span class="glow-label">Gender</span>
+                    <div class="gender-row">
+                        <i class="bi bi-gender-ambiguous"></i>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" value="Male" checked>
+                            <label class="form-check-label">Male</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" value="Female">
+                            <label class="form-check-label">Female</label>
+                        </div>
+                    </div>
+
+                    <!-- Age -->
+                    <span class="glow-label">Age</span>
+                    <div class="glow-field">
+                        <i class="bi bi-calendar3"></i>
+                        <input type="number" id="age" min="1" max="120" placeholder="Enter Age" required />
+                    </div>
+
+                    <!-- Address -->
+                    <span class="glow-label">Address</span>
+                    <div class="glow-field">
+                        <i class="bi bi-geo-alt"></i>
+                        <textarea id="address" rows="2" placeholder="Enter Address" required></textarea>
+                    </div>
+
+                    <!-- Username -->
+                    <span class="glow-label">Username</span>
+                    <div class="glow-field">
+                        <i class="bi bi-envelope"></i>
+                        <input type="text" id="username" placeholder="Enter Username" required />
+                    </div>
+
+                    <!-- Password -->
+                    <span class="glow-label">Password</span>
+                    <div class="glow-field">
+                        <i class="bi bi-lock"></i>
+                        <input type="password" id="password" placeholder="Enter Password" required />
+                    </div>
+
+                    <!-- Register Button -->
+                    <div class="d-grid mt-4">
+                        <button type="button" id="registerBtn" class="btn btn-glow btn-lg">
+                            REGISTER
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3 glow-footer-text">
+                        Already have an account?
+                        <a asp-controller="Login" asp-action="Index">Login Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#registerBtn").click(function () {
+
+            $.ajax({
+
+                url: "/Register/Index",
+
+                type: "POST",
+
+                data: {
+
+                    Name: $("#name").val(),
+
+                    Email: $("#email").val(),
+
+                    Gender: $("input[name='gender']:checked").val(),
+
+                    Age: $("#age").val(),
+
+                    Address: $("#address").val(),
+
+                    Username: $("#username").val(),
+
+                    Password: $("#password").val()
+
+                },
+
+                success: function (response) {
+
+                    alert(response);
+
+                },
+
+                error: function () {
+
+                    alert("Error!");
+
+                }
+
+            });
+
+        });
+
+    });
+</script>
